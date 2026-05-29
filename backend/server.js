@@ -1,6 +1,6 @@
 const express = require("express");
 const cors = require("cors");
-const connectDB = require("./db"); // Importamos conector de BD
+const connectDB = require("./db");
 
 const auth = require("./middleware/auth");
 const taskRoutes = require("./routes/taskRoutes");
@@ -11,12 +11,8 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
-// 🔌 Conectamos a MongoDB Atlas
+// La conexión ocurre al iniciar el backend
 connectDB();
-
-app.get("/", (req, res) => {
-  res.send("¡El backend con MongoDB Atlas está corriendo!");
-});
 
 app.use(auth);
 app.use(taskRoutes);
