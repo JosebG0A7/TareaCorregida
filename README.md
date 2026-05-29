@@ -1,32 +1,46 @@
-# Portal de Ejercicios Académicos y Sistema Backend - Universidad Galileo
+# 🏆 Proyecto Final: Sistema Integral de Tareas y Metas Personales - Universidad Galileo
 
-Este repositorio contiene el desarrollo completo de las actividades de programación y el diseño de la arquitectura para el sistema de control de tareas y metas personales.
+Este repositorio contiene la consolidación final de la aplicación web "To Do List", integrando de manera robusta un Frontend interactivo y un Backend escalable con persistencia de datos en la nube.
 
 ---
 
-## Estructura del Proyecto
+## 👨‍💻 Datos del Estudiante
+* **Nombre:** Jose André Barrientos Lorenzana
+* **Carné:** 26003829
+* **Rama Git de Entrega:** `proyecto-final`
 
-```text
-ejemploClaseVite/
-├── backend/                  # Servidor de API REST (Node.js + Express)
-│   ├── middleware/           # Filtros de seguridad (Autenticación)
-│   │   └── auth.js
-│   ├── routes/               # Manejadores de rutas de la aplicación
-│   │   ├── goalRoutes.js
-│   │   └── taskRoutes.js
-│   ├── data.js               # Estructuras de datos volátiles (Arreglos)
-│   ├── nodemon.json          # Configuración del entorno de desarrollo
-│   ├── package.json          # Dependencias y scripts del backend
-│   └── server.js             # Punto de entrada principal del servidor
-├── src/                      # Aplicación Frontend (React + TypeScript)
-│   ├── components/
-│   │   └── items/
-│   │       ├── items.scss
-│   │       └── items.tsx
-│   ├── App.scss
-│   ├── App.tsx
-│   ├── index.scss
-│   └── main.tsx
-├── .gitignore                # Exclusiones de Git (node_modules, etc.)
-├── index.html                # Punto de entrada HTML de Vite
-└── vite.config.ts            # Configuración del empaquetador Vite
+---
+
+## 🧰 Características Consolidadas del Proyecto
+
+### 🎨 1. Frontend (React)
+* **Diseño e Interfaz:** Integración de **React Bootstrap** junto con **SASS** para estilos modulares, responsivos y profesionales.
+* **Gestión de Estado Global:** Implementación de **Redux Toolkit** para despachar acciones asíncronas limpias y mutar el estado de Tareas y Metas directamente en los `reducers`.
+* **Integración del API:** Conexión directa hacia los servicios del backend mediante **Axios**.
+
+### ⚙️ 2. Backend (Node.js + Express)
+* **Conexión a Base de Datos:** Persistencia real asíncrona conectada a un clúster de **MongoDB Atlas** mediante **Mongoose** desde el arranque del servidor.
+* **Seguridad (Middleware):** Filtro de validación mediante **API Key** inyectado en las cabeceras de las peticiones (`Authorization`).
+
+---
+
+## 🚦 Especificación de Endpoints del Backend
+
+| Ruta Base | Método | Descripción Técnica | Seguridad |
+| :--- | :--- | :--- | :--- |
+| `/getTasks` | **GET** | Recupera todas las tareas desde MongoDB Atlas. | Requiere ApiKey |
+| `/getGoals` | **GET** | Recupera todas las metas desde MongoDB Atlas. | Requiere ApiKey |
+| `/addTask` | **POST** | Inserta una nueva tarea con título, descripción y fecha límite. | Requiere ApiKey |
+| `/addGoal` | **POST** | Inserta una nueva meta con título, descripción y fecha límite. | Requiere ApiKey |
+| `/removeTask/:id` | **DELETE** | Elimina una tarea específica de la base de datos por su ID. | Requiere ApiKey |
+| `/removeGoal/:id` | **DELETE** | Elimina una meta específica de la base de datos por su ID. | Requiere ApiKey |
+
+---
+
+## 🚀 Instrucciones de Inicialización Local
+
+### Backend
+```bash
+cd backend
+npm install
+npm run dev
